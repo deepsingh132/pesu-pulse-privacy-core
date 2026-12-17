@@ -1,7 +1,7 @@
 # Privacy FAQ
 
 Answers reflect the production service as of **17 December 2026** (privacy-core
-v0.1.0). See [DATA_MAP.md](DATA_MAP.md) for the full breakdown.
+v0.1.2). See [DATA_MAP.md](DATA_MAP.md) for the full breakdown.
 
 ### Do you store my PESU Academy password?
 
@@ -27,6 +27,28 @@ Yes. PESU session tokens are encrypted at rest alongside your SRN and password,
 with the credential keyring using purpose `pesu.token`. They are never returned
 by API responses or sent to email, push or AI providers.
 
+### Is PESU Pulse zero-knowledge?
+
+No. PESU Academy has no delegated OAuth-style login or third-party sync API, so
+a backend that syncs in the background must sign in with your SRN and password
+and needs usable credentials in memory during sync. Encrypting them at rest
+protects stored data but is not zero-knowledge. Keeping credentials entirely
+on-device would be a different design with its own trade-offs: separate
+maintained clients for every browser and OS, always-on devices for background
+sync, and client-side processing for features like AI and search. PESU Pulse
+chooses the hosted background-sync design and states the remaining trust
+boundary plainly.
+
+### Is PESU Pulse an official or modded PESU app?
+
+PESU Pulse is an unofficial, upgraded third-party client for PESU Academy —
+similar in concept to alternative or modded clients people use for extra
+features, such as WhatsApp Plus/GB WhatsApp, YouTube Vanced, or third-party
+Telegram, Facebook and Instagram clients. Those names are only comparisons:
+PESU Pulse is not affiliated with PESU, PESU Academy or any of those services,
+does not modify PESU’s app, and is not a replacement for official PESU systems.
+PESU Academy remains the source of truth.
+
 ### What code is open source, and what is still private?
 
 Open: the privacy-core package (`pesu-pulse-privacy-core`) containing the
@@ -43,7 +65,7 @@ etc.). Those are withheld to avoid handing out an abuse map or a clone blueprint
 
 The backend pins the package to an exact Git commit. The public trust page reads
 a narrow privacy-status endpoint on the live backend and shows the running
-package version (currently v0.1.0), and the same version is linked to the
+package version (currently v0.1.2), and the same version is linked to the
 GitHub release. This is **traceability, not cryptographic proof**: the rest of
 the private backend is not reproducible-built or remotely attested.
 

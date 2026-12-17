@@ -2,7 +2,7 @@
 
 **Scope:** the hosted production service at `pesupulse.mandeep.app` /
 `pesupulse.vercel.app`, as implemented on **17 December 2026** (privacy-core
-v0.1.0). Staging is separate, uses synthetic/test data, and is not described as
+v0.1.2). Staging is separate, uses synthetic/test data, and is not described as
 production.
 
 This map describes what the service does. Where a control has a limitation, the

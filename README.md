@@ -60,6 +60,63 @@ ppc1:<key_id>:<fernet token>
 The Fernet token encrypts a JSON envelope binding the plaintext to a purpose
 (such as `pesu.password` or `pesu.token`) and an explicit key id.
 
+## What kind of app is PESU Pulse? Why not zero-knowledge?
+
+PESU Pulse is an unofficial, upgraded client for PESU Academy. It is in the same
+broad category as alternative or modded clients people use for extra features —
+for example WhatsApp Plus/GB WhatsApp, YouTube Vanced, or third-party Telegram,
+Facebook and Instagram clients. It uses your own PESU Academy account to reach
+the same underlying service, and adds attendance maths, alerts, daily briefs,
+materials, flashcards, AI study help, chat and E-Clubs on top.
+
+Those names are familiar comparisons only. PESU Pulse is not affiliated with
+PESU, PESU Academy or any of those apps and services, does not modify PESU's
+app, and is not a replacement for official PESU systems. PESU Academy remains
+the source of truth for attendance, marks, results, registration, fees and
+notices, and PESU Pulse can break if PESU changes its portal.
+
+### What zero-knowledge would mean here
+
+Strictly, zero-knowledge is a cryptography term. In privacy discussions,
+students usually mean: the backend could sync attendance, marks, timetable and
+alerts without ever being able to read the PESU password or session token — even
+during a sync. That is what PESU Pulse cannot promise today.
+
+### Why zero-knowledge is not possible with the current API, technology and trade-offs
+
+- **No delegated PESU login:** PESU Academy does not provide an OAuth-style
+  “Sign in with PESU” permission flow or a supported third-party sync API. Any
+  client that fetches your data has to submit your SRN and password and use the
+  resulting portal session.
+- **Background sync needs a server login:** attendance alerts, syncing while the
+  app is closed and daily briefs require a backend process to sign in on your
+  behalf. At that moment it must hold usable credentials. Encrypting them at
+  rest protects storage; it cannot make the server unable to read them during
+  sync.
+- **A device-only design changes the trade-offs:** keeping credentials only in
+  a browser extension, mobile agent or local helper could move the PESU login
+  onto the device, but would mean separate maintained clients for every browser
+  and OS, direct portal session handling on the device, an always-on device for
+  background sync, and moving plaintext-dependent features such as search,
+  notifications, AI Tutor and flashcards to the client. Those trade-offs
+  produce different maintenance, reliability and feature costs; PESU Pulse
+  chooses the hosted background-sync design instead.
+- **Hardware and key-custodian alternatives change the trust model:** enclaves,
+  HSMs or an external key custodian with remote attestation could reduce
+  operator access, but add infrastructure cost and operational complexity, still
+  are not mathematical zero-knowledge, and change who must be trusted. They are
+  a different architecture choice, not a drop-in setting.
+
+### What PESU Pulse does instead
+
+Because the backend needs PESU credentials to act as your client, it encrypts
+them at rest with a dedicated, versioned, purpose-bound keyring separate from
+the session-signing secret; decrypts them only in memory for link and sync
+operations; never sends them to AI, email, push, GIF or export data; provides
+unlink and account-deletion controls; and documents the remaining trust
+assumptions in the data map and whitepaper. If PESU introduces an official
+delegated access API, the architecture can move closer to zero-knowledge.
+
 ## Development
 
 ```bash
