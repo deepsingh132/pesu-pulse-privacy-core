@@ -122,13 +122,23 @@ handling of requests they receive is governed by their terms and settings.
   SRN/password/token and clears cached academic tables (attendance, timetable,
   calendar, marks/results, seating, exam schedule, alerts). Other PESU Pulse
   data (account, chats, decks) stays until separately deleted.
-- **Account deletion:** currently performed by an administrator in the staff
-  console (there is no self-service “delete my account” button yet). It revokes
-  all sessions, frees the invite-code slot, records an audit entry, and cascades
-  user-linked database rows. Audit entries and some shared course-index rows can
-  outlive the account; orphaned shared-storage files or backup copies may need
-  operator cleanup.
-- **Full data export:** there is no self-service full-account export yet.
+- **Account deletion:** available in **Settings → Data & account → Delete
+  account**. It requires the current app password and, when two-factor
+  authentication is enabled, an authenticator or recovery code. It revokes all
+  sessions, frees the invite-code slot, records an admin audit entry, deletes
+  the account and its PESU credentials, academic cache, chats, decks, private
+  uploads/media and other user-linked rows, and clears stored upload/media
+  files. Account owners must delete or transfer owned E-Clubs before deleting
+  their account. Administrators can still delete accounts from the staff
+  console. Admin audit entries and some shared course-index rows can outlive
+  the account, and database backups may retain deleted data until they expire.
+- **Account export:** available in **Settings → Data & account → Download
+  export**. It returns one JSON file containing the account profile, linked PESU
+  profile, cached academic data, authored chat/section/club content, owned
+  E-Clubs, decks/cards and study history, settings and devices. Password hashes,
+  PESU credentials/tokens, TOTP secrets, recovery/verification/reset hashes,
+  BYOK keys, push endpoints/tokens, session identifiers and internal storage
+  paths are omitted. Exports are rate-limited and served with `no-store`.
 - **Operator access:** the project currently has a single operator/maintainer
   with SSH/root and database access to production. Application admins and
   moderators act through role-checked staff endpoints; those endpoints do not
@@ -151,3 +161,4 @@ handling of requests they receive is governed by their terms and settings.
 | Automated Postgres dumps | 14 days, local to database host |
 | Admin audit log | No automatic purge |
 | Account, PESU link, decks, uploads, devices | Until deleted/unlinked by user/admin (or account deletion) |
+| Account export JSON | Generated on demand; not stored by PESU Pulse |

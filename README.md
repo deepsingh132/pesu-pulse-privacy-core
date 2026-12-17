@@ -46,7 +46,8 @@ The PESU Pulse backend pins this package at an exact Git commit in
   PESU session token, TOTP secrets and AI BYOK keys at rest.
 - `pesu_pulse_privacy_core.redaction` is installed on application/server log
   handlers.
-- `pesu_pulse_privacy_core.lifecycle` supplies retention cutoffs.
+- `pesu_pulse_privacy_core.lifecycle` supplies retention cutoffs and safe-export
+  redaction for the self-service JSON account export.
 - The public trust page at <https://pesupulse.mandeep.app/trust> reads the
   deployed version from the backend's narrow public privacy-status endpoint.
 

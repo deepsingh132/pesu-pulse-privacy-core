@@ -118,10 +118,19 @@ advertising or analytics/tracker SDKs.
 - **Unlink:** deleting a PESU link removes the PESU account row (encrypted
   SRN/password/token) and clears cached academic tables. Other PESU Pulse data
   remains until separately deleted.
-- **Account deletion:** currently an administrator action in the staff console.
-  It revokes sessions, frees the invite slot, records an admin audit entry and
-  cascades user-linked database rows. There is no self-service delete-account or
-  full account export yet.
+- **Account deletion:** available in **Settings → Data & account → Delete
+  account**, re-authenticated with the current password and, when 2FA is
+  enabled, an authenticator or recovery code. Deletion revokes all sessions,
+  frees the invite slot, records an admin audit entry, deletes the account,
+  PESU link/credentials, academic cache, chats, decks, uploads/media and other
+  user-linked rows, and clears stored upload/media files. Owned E-Clubs must be
+  deleted or transferred first. Administrators can also delete accounts.
+- **Account export:** **Settings → Data & account → Download export** produces a
+  rate-limited, uncached JSON copy of the account profile, linked PESU profile,
+  cached academic data, authored content, owned E-Clubs, decks/cards/study
+  history, settings and devices. Passwords, PESU credentials/tokens, MFA
+  secrets, recovery/verification/reset hashes, BYOK keys, push endpoints/tokens,
+  session identifiers and internal paths are omitted.
 - **Retention:** chat messages older than 90 days are purged; sync diagnostics
   are kept 14 days; orphaned shared material text is purged after 30 days; AI
   cache entries are not reused after 14 days. The append-only admin audit log is

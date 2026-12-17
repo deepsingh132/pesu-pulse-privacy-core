@@ -23,7 +23,7 @@ from .vault import (
     parse_keyring,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CIPHERTEXT_PREFIX",

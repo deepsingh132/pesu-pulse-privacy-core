@@ -85,21 +85,25 @@ are governed by those providers' own terms.
 Open **Settings → PESU Academy → Unlink**. That deletes the stored PESU
 credentials/token and clears cached academic tables. You can also use **Unlink
 PESU & clear cache** in Settings → Session & privacy. Your PESU Pulse account,
-chats and decks remain until separately deleted.
+chats and decks remain until you delete them or use **Settings → Data & account
+→ Delete account**.
 
 ### How do I delete my whole PESU Pulse account?
 
-Account deletion is currently performed by an administrator in the staff
-console; there is no self-service delete-account button yet. Deleting an account
-revokes sessions, frees any invite slot, cascades user-linked database rows, and
-keeps a minimal admin audit entry. Deleted data may remain in database backups
-until they expire (automated backups are kept 14 days). Ask the
-operator/security contact if you want your account deleted.
+Open **Settings → Data & account → Delete account**. Confirm with your current
+password and, if two-factor authentication is on, an authenticator or recovery
+code. Deletion is permanent: it revokes sessions, frees your invite slot, deletes
+your PESU link/credentials, cached academic data, chats, decks, private
+uploads/media and other account rows, and records an admin audit entry. If you
+own E-Clubs, delete or transfer them first. Deleted data may remain in database
+backups until they expire (automated backups are kept 14 days).
 
 ### Can I export my data?
 
-There is no self-service full-account export yet. Some data can already be
-exported from its feature (for example flashcard decks and calendar `.ics`).
+Yes. **Settings → Data & account → Download export** downloads a JSON copy of
+your profile, linked PESU profile, cached academic data, decks and cards, chats
+and other authored content, settings and study history. Passwords, PESU
+credentials/tokens, MFA secrets, API keys and session identifiers are omitted.
 
 ### What happens when I unlink or my PESU password changes?
 
